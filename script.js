@@ -269,3 +269,12 @@ function loan() {
     
 }
 // ==============
+function Invest() {
+    let investisment = Number(prompt('amout to invest'))
+    if (investisment<= checkemail.blance) {
+        checkemail.blance -= investisment;
+        checkemail.Investisment.push(investisment)
+    }
+}
+
+}
