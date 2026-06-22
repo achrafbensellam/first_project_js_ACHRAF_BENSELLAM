@@ -257,3 +257,15 @@ function Deposit() {
     }
 }
 // ==========
+function loan() {
+    // let checkemail = users.find(element=>element.loan === youremail)
+    let nisba = checkemail.blance * 0.20;
+    let  takeloan = Number(prompt(`loan up to : ${nisba} DH`))
+    if (checkemail.blance >= takeloan) {
+        checkemail.blance += nisba;
+        checkemail.loan.push(nisba)
+    }
+    
+    
+}
+// ==============
