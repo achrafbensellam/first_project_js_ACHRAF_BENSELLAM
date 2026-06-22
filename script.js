@@ -233,3 +233,12 @@ function loggingEmail() {
     }
     }
 // ===========
+  function Withdraw() {
+        let Withdrawmoney =Number(prompt('ktab xhal baghi thaz')) 
+    if (checkemail.blance >= Withdrawmoney) {
+       let sahb = checkemail.blance-=Withdrawmoney
+                  checkemail.history.push(`withdraw${sahb}`)
+    }else{
+        alert('la mamslkanix')
+    }
+}
