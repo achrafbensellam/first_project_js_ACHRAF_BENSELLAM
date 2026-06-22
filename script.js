@@ -242,3 +242,18 @@ function loggingEmail() {
         alert('la mamslkanix')
     }
 }
+// ===========
+function Deposit() {
+    let Depositmoney=Number(prompt ('hat li 3endak ')) 
+    if (checkemail) {
+        if (Depositmoney <= 1000) {
+          let ida3=  checkemail.blance += Depositmoney
+            checkemail.history.push(`deposit${ida3}`)
+        }else{
+            alert('bzaf')
+        }
+    }else{
+        alert('hbes')
+    }
+}
+// ==========
