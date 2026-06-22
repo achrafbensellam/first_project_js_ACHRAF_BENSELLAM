@@ -41,3 +41,33 @@ while (true) {
     }
 }
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+function fullName() {
+    let name = prompt('please enter your name');
+    if (name === 'exite') {
+        return
+    }
+    if (name.startsWith(' ') || name.endsWith(' ')) {
+        name = name.trim()
+        console.log(name);
+
+    }
+    let result = name.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1).toLocaleLowerCase()).join(" ");
+    console.log(result);
+    if (name.length < 5 ) {
+        alert('too short try again');
+       return;
+
+    }else if( !/^[a-z A-Z]+$/.test(name)){
+            alert('includes 123 @#')
+            return
+        }
+    else {
+        //  users.push(result)
+        return result
+
+     }
+
+
+}
+console.log(users);
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
