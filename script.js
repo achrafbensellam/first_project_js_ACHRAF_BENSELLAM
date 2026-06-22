@@ -153,3 +153,83 @@ function password() {
 }
 // console.log(users);
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// =============================================
+//*login
+// =============================================
+function loggingEmail() {
+    let youremail = prompt('enter your email ')
+    let checkemail = users.find(element=>element.Email === youremail)
+    if (checkemail) {
+        alert('correct email')
+    }
+    else{
+        alert('not existe')
+        return
+    }
+    let yourpassword = prompt('enter your password');
+    let checkpassword = users.find( element=>element.Password === yourpassword )
+    if (checkpassword === checkemail) {
+        alert('log')
+        checkemail.islogedin =true;
+    }else{
+        alert('incorrect')
+        return
+    }
+    if ( checkemail.islogedin === true && checkemail.loan[0]>0) {
+    
+    let nisba2 = checkemail.loan[0] * 0.10;
+       let his1= checkemail.loan[0] -= nisba2
+       let his2= checkemail.blance -=nisba2
+        checkemail.history.push(`kridi loan ${his1}`)
+        checkemail.history.push(`kridi balance ${his2}`)
+        
+        if (checkemail.loan[0] == 0) {
+            alert('loan finished')
+        }
+    }
+    if (checkemail.islogedin === true) {
+
+          let istithmar = checkemail.Investisment[0] * 0.20;
+          let istithmar2 = checkemail.Investisment[0] * 1.20 ;
+          if (istithmar) {
+              let total= checkemail.blance += istithmar
+              checkemail.history.push(`investisment${total}`)
+            if (total == istithmar2) {
+                checkemail.Investisment[0] = 0
+                alert('investesment finished')
+            }
+          }
+    }
+    while (true) {
+    let info = prompt(`welcome your balance amount is : ${checkemail.blance} MAD
+        logout tap : 1
+       Withdraw Money tap : 2 
+       Deposit Money tap : 3
+       Take a Loan tap : 4
+       Invest tap : 5
+       History tap : 6`)
+    if (info == 1) {
+        checkemail.islogedin = false;
+        break
+    }
+    if (info == 2) {
+        Withdraw();
+        if(!Withdraw) continue;
+    }
+    if (info == 3) {
+        Deposit()
+        if (!Deposit)continue;
+    }
+    if (info == 4) {
+        loan()
+    }
+    if (info == 5) {
+        Invest();
+    }
+    if (info == 6) {
+        let datahistory = checkemail.history.join('\n')
+        alert(`transaction history : 
+            ${datahistory}`)
+    }
+    }
+// ===========
