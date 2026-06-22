@@ -71,3 +71,39 @@ function fullName() {
 }
 console.log(users);
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+function email() {
+    let email= prompt('Enter you email ');
+    if (email === 'exite') {
+        return
+    }
+    let space =  email.replaceAll(" ","").toLocaleLowerCase();
+    let uniqueemail= users.find(element=>element.Email === space)
+    if (uniqueemail) {
+        alert('already existe')
+        return
+    }
+    // if (email.startsWith(' ') || email.endsWith(' ') || email.includes(' ')) {
+    //     let space =  email.replaceAll(" ","");
+    //     // console.log(space);
+        
+    //     let lowwercase = space.toLocaleLowerCase()
+    //     console.log(lowwercase);
+    // }
+    let arobs = space.indexOf('@');
+    let point = space.indexOf('.');
+    if (space.length < 10 || !space.includes('@') || !space.includes('.')|| arobs<= 0 || point<= arobs+1 || point === space.length-1) {
+        // if (arobs<= 0 || point<= arobs+1 || point === space.length-1) {
+            
+        // }
+        alert('lahyawdi')
+        return;
+    }else{
+        // users.push(space)
+        return space;
+    }
+    // console.log(space);
+   
+     
+}
+ 
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
