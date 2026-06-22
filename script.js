@@ -125,3 +125,31 @@ function age() {
     
 }
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+function password() {
+    let password = prompt('create your password');
+    if (password === 'exite') {
+        return
+    }
+    let spac = password.trim()
+    let symbole = ["@", "#", "-", "+", "*", "/"];
+    let requiredSym = symbole.some(Element=>spac.includes(Element))
+    ;
+    
+    if (spac.includes(' ')|| !requiredSym || spac.length <7) {
+        // let spacing = password.replaceAll(' ','')
+        alert('wa la la')
+        return
+    }else{
+        // users.push(spac)
+       let confirmation= prompt('confirme your password');
+       if (spac == confirmation) {
+        // users.push(spac)
+        return spac
+       }else{
+        alert('axkadir aw')
+        return
+       }
+    }
+}
+// console.log(users);
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
