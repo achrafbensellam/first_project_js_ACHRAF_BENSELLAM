@@ -278,3 +278,30 @@ function Invest() {
 }
 
 }
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+function changingPassword() {
+    let changeyourPassword = prompt('change your password via email');
+    let changepass = users.find(element=>element.Email ===changeyourPassword)
+    if (changepass) {
+       let newpass = prompt('your new password')
+       let removespacing = newpass.trim()
+       let symbole = ["@", "#", "-", "+", "*", "/"];
+        let requiredSym = symbole.some(Element=>removespacing.includes(Element))
+
+        
+       if (removespacing.includes(' ') || !requiredSym || removespacing.length<7) {
+        alert('weak password')
+       }else{
+          let confirmeyournewpass = prompt('confirme your password')
+       if (newpass === confirmeyournewpass) {
+        changepass.Password = confirmeyournewpass
+        alert('password changed')
+       }else{
+        alert('not the same')
+       }
+       }
+
+    }else{
+        alert('wrong email')
+    }
+}
