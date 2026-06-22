@@ -107,3 +107,21 @@ function email() {
 }
  
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+function age() {
+    let age = prompt('how old are you');
+    if (age === 'exite') {
+        return
+    }
+    let numSpace = age.replaceAll(' ','')
+    let isanumber =/^\d+$/.test(numSpace); 
+    if (!numSpace === isanumber || numSpace.length >= 3 || numSpace == 0 || numSpace < 18) {
+        alert('nooooooooooooo')
+        return
+    }else{
+        // users.push(numSpace)
+        return numSpace
+    }
+    // console.log(numSpace);
+    
+}
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
